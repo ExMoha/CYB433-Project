@@ -1,0 +1,71 @@
+// SPDX-License-Identifier: MIT
+pragma solidity ^0.8.20;
+
+import "@openzeppelin/contracts/access/AccessControl.sol";
+
+// only store a hash of the credential.
+// hash is computed off the chain
+contract CredentialRegistry is AccessControl {
+    bytes32 public constant ISSUER_ROLE = keccak256("ISSUER_ROLE");
+
+    enum Status {
+        None,
+        Active,
+        Revoked
+    }
+
+    struct Credential {
+        address issuer;
+        uint256 issuedAt;
+        uint256 expiresAt; // 0 = no expiry
+        Status status;
+        uint8 revokeReason;
+    }
+
+    mapping(bytes32 => Credential) public credentials;
+    mapping(address => bool) public suspended;
+
+    event IssuerAdded(address indexed issuer);
+    event IssuerSuspended(address indexed issuer);
+    event IssuerReinstated(address indexed issuer);
+    event CredentialIssued(bytes32 indexed credentialHash, address indexed issuer);
+    event CredentialRevoked(bytes32 indexed credentialHash, uint8 reason);
+
+    constructor() {
+        _grantRole(DEFAULT_ADMIN_ROLE, msg.sender);
+    }
+
+    // Member 2
+
+    function addIssuer(address issuer) external onlyRole(DEFAULT_ADMIN_ROLE) {
+        // TODO
+    }
+
+    function suspendIssuer(address issuer) external onlyRole(DEFAULT_ADMIN_ROLE) {
+        // TODO
+    }
+
+    function reinstateIssuer(address issuer) external onlyRole(DEFAULT_ADMIN_ROLE) {
+        // TODO
+    }
+
+    // member 1
+
+    function issueCredential(bytes32 credentialHash, uint256 expiresAt) external onlyRole(ISSUER_ROLE) {
+        // TODO
+    }
+
+    function verifyCredential(bytes32 credentialHash) external view returns (bool) {
+        // TODO: valid = active + not expired
+    }
+
+    // member 3
+
+    function revokeCredential(bytes32 credentialHash, uint8 reason) external {
+        // TODO: only the issuer of this credential or the admin
+    }
+
+    function isExpired(bytes32 credentialHash) public view returns (bool) {
+        // TODO
+    }
+}
