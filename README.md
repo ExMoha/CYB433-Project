@@ -5,15 +5,15 @@ putting graduates personal data on-chain (only storing keccak256 hashes).
 
 ## Members
 
-| # | Name | Student ID | Responsibility |
-|---|------|-----------|----------------|
-| 1 | Mohammed Alsubhi | 4400777 | Leader: issue/verify credentials, repo, architecture |
-| 2 | | | Access control and issuer management |
-| 3 | | | Lifecycle: revoke and expiry |
-| 4 | | | Emergency pause, admin-role protection, Slither audit |
-| 5 | | | Gas optimization |
-| 6 | | | Sepolia deployment, hashing script |
-| 7 | | | Credential replacement, test coverage, final report |
+| # | Role | Code | Tests | Report | Screenshots |
+|---|---|---|---|---|---|
+| 1 | Leader: issue and verify | `Credential` struct, `issueCredential`, `verifyCredential` | Issue/verify, success and failure | System architecture: entities diagram, data model | — |
+| 2 | Access control | Add/suspend/reinstate issuer, modifiers, input checks and validation | Outsiders rejected, suspended issuer blocked | Access-control matrix | — |
+| 3 | Lifecycle and coverage | `revokeCredential` with a reason code, expiry, `isExpired`, blocking invalid status changes | Every status change, expiry with `time.increase()`, + extra edge cases to reach ≥85% coverage | State diagram | All tests passing, coverage summary |
+| 4 | Security | Emergency pause (`Pausable`), admin handover protection (`AccessControlDefaultAdminRules`) | Pause/unpause, admin handover delay | Pre deployment audit: Slither outputs and findings table | Slither initial and final runs |
+| 5 | Gas and batch issuance | `issueCredentials(bytes32[] calldata)` for issuing a whole class at once, + the optimization pass (struct packing, custom errors, `immutable`, caching storage reads) | Batch issuance which keeps all tests passing after the optimizations | Gas analysis: before/after table with the technique behind each saving | Gas report before and after |
+| 6 | Deployment and privacy | `scripts/deploy.js`, `scripts/interact.js` (3+ live transactions), `scripts/hashCredential.js` (computes the credential hash off-chain) | The off-chain hash matches what verification expects | analysis: public ledger vs central database, trade-offs, what stays off-chain | Deploy terminal output, Etherscan green checkmark |
+| 7 | Replacement and final report | `replaceCredential`: issue a corrected credential that points to the old one, which gets marked as replaced | Replacement flow | Puts the PDF together | - |
 
 ## Setup
 
