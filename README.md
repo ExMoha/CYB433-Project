@@ -15,6 +15,35 @@ putting graduates personal data on-chain (only storing keccak256 hashes).
 | 6 | Deployment and privacy | `scripts/deploy.js`, `scripts/interact.js` (3+ live transactions), `scripts/hashCredential.js` (computes the credential hash off-chain) | The off-chain hash matches what verification expects | analysis: public ledger vs central database, trade-offs, what stays off-chain | Deploy terminal output, Etherscan green checkmark |
 | 7 | Replacement and final report | `replaceCredential`: issue a corrected credential that points to the old one, which gets marked as replaced | Replacement flow | Puts the PDF together | - |
 
+## Order of work
+
+```mermaid
+flowchart TD
+    subgraph S1[" "]
+        direction LR
+        A["M4: Admin role"]
+        B["M6: Test deploy"]
+    end
+    subgraph S2[" "]
+        direction LR
+        C["M1: Issue & verify"]
+        D["M2: Access control"]
+        E["M3: Revoke & expiry"]
+        F["M5: Batch issuance"]
+        G["M7: Replacement"]
+    end
+    subgraph S3[" "]
+        direction LR
+        H["M5: Gas pass"]
+        I["M3: Coverage"]
+    end
+    S1 --> S2 --> S3
+    S3 --> J["M4: Final Slither"]
+    J --> K["M6: Deploy & verify"]
+    K --> L["M7: Report & check"]
+    L --> M(["Submit"])
+```
+
 ## Setup
 
 ```bash
