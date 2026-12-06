@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 
-const { AbiCoder, keccak256 } = require("ethers");
+const { AbiCoder, keccak256, randomBytes, hexlify } = require("ethers");
 
 // Fixed field order shared by issuance and verification.
 // Solidity equivalent: keccak256(abi.encode(studentId, degree, issuedAt, salt)).
@@ -32,12 +32,11 @@ module.exports = { computeCredentialHash };
 if (require.main === module) {
   try {
     const values = process.argv.slice(2);
-    if (values.length !== 4) {
-      throw new Error(
-        "Usage: node scripts/hashCredential.js <studentId> <degree> <issuedAt> <bytes32Salt>"
-      );
+    if (values.length !== 3 && values.length !== 4) {
+      throw new Error("Usage: node scripts/hashCredential.js <studentId> <degree> <issuedAt> [bytes32Salt]");
     }
-    const [studentId, degree, issuedAt, salt] = values;
+    const [studentId, degree, issuedAt] = values;
+    const salt = values[3] ?? hexlify(randomBytes(32));
     const hash = computeCredentialHash({ studentId, degree, issuedAt }, salt);
     console.log(`Salt: ${salt}`);
     console.log(`Credential hash: ${hash}`);
