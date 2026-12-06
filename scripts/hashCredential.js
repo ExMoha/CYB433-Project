@@ -1,50 +1,48 @@
 #!/usr/bin/env node
 
-// Computes the Ethereum keccak256 hash used as a credential identifier.
-// Keep personal data off-chain. Pass only the values needed to identify the
-// credential, and make sure the Solidity contract uses the same field order.
+const { AbiCoder, keccak256 } = require("ethers");
 
-const { keccak256, toUtf8Bytes } = require("ethers");
-
-function usage() {
-  console.error("Usage: node scripts/hashCredential.js <studentId> <degree> <issuedAt>");
-  process.exitCode = 1;
-}
-
-function canonicalize(value) {
-  if (!value || typeof value !== "object" || Array.isArray(value)) {
-    throw new Error("The input must be a JSON object.");
+// Fixed field order shared by issuance and verification.
+// Solidity equivalent: keccak256(abi.encode(studentId, degree, issuedAt, salt)).
+function computeCredentialHash(credential, salt) {
+  if (!credential || typeof credential !== "object" || Array.isArray(credential)) {
+    throw new Error("Credential must be an object.");
   }
 
-  const keys = Object.keys(value).sort();
-  if (keys.length === 0) {
-    throw new Error("The input object cannot be empty.");
+  const { studentId, degree, issuedAt } = credential;
+  for (const [name, value] of Object.entries({ studentId, degree, issuedAt })) {
+    if (typeof value !== "string" || value.trim().length === 0) {
+      throw new Error(`${name} must be a non-empty string.`);
+    }
   }
 
-  return keys
-    .map((key) => {
-      const field = value[key];
-      if (field === null || field === undefined || typeof field === "object") {
-        throw new Error(`Field '${key}' must be a non-null primitive value.`);
-      }
-      return `${key}=${String(field)}`;
-    })
-    .join("|");
+  if (typeof salt !== "string" || !/^0x[0-9a-fA-F]{64}$/.test(salt)) {
+    throw new Error("Salt must be 0x followed by 64 hex characters.");
+  }
+
+  const encoded = AbiCoder.defaultAbiCoder().encode(
+    ["string", "string", "string", "bytes32"],
+    [studentId, degree, issuedAt, salt]
+  );
+  return keccak256(encoded);
 }
 
-try {
-  const values = process.argv.slice(2);
-  if (values.length !== 3) {
-    usage();
-  } else {
-    const [studentId, degree, issuedAt] = values;
-    const canonicalValue = canonicalize({ studentId, degree, issuedAt });
-    const hash = keccak256(toUtf8Bytes(canonicalValue));
+module.exports = { computeCredentialHash };
 
-    console.log(`Canonical value: ${canonicalValue}`);
+if (require.main === module) {
+  try {
+    const values = process.argv.slice(2);
+    if (values.length !== 4) {
+      throw new Error(
+        "Usage: node scripts/hashCredential.js <studentId> <degree> <issuedAt> <bytes32Salt>"
+      );
+    }
+    const [studentId, degree, issuedAt, salt] = values;
+    const hash = computeCredentialHash({ studentId, degree, issuedAt }, salt);
+    console.log(`Salt: ${salt}`);
     console.log(`Credential hash: ${hash}`);
+  } catch (error) {
+    console.error(`Error: ${error.message}`);
+    process.exitCode = 1;
   }
-} catch (error) {
-  console.error(`Error: ${error.message}`);
-  process.exitCode = 1;
 }
