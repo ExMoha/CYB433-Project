@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: MIT
 pragma solidity ^0.8.20;
-import "./IssuerAccessControl.sol";
+
 abstract contract IssuerAccessControl {
     enum IssuerStatus {
         None,
@@ -100,5 +100,9 @@ abstract contract IssuerAccessControl {
         info.updatedAt = uint64(block.timestamp);
 
         emit IssuerReinstated(issuer);
+    }
+
+    function isActiveIssuer(address issuer) external view returns (bool) {
+        return issuers[issuer].status == IssuerStatus.Active;
     }
 }
