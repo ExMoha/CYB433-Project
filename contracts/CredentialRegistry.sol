@@ -31,6 +31,19 @@ contract CredentialRegistry is AccessControl {
     event CredentialIssued(bytes32 indexed credentialHash, address indexed issuer);
     event CredentialRevoked(bytes32 indexed credentialHash, uint8 reason);
 
+    error ZeroAddress();
+    error IssuerAlreadyRegistered(address issuer);
+    error NotAnIssuer(address issuer);
+    error IssuerAlreadySuspended(address issuer);
+    error IssuerNotSuspended(address issuer);
+    error IssuerIsSuspended(address issuer);
+
+    modifier onlyActiveIssuer() {
+        if (!hasRole(ISSUER_ROLE, msg.sender)) revert NotAnIssuer(msg.sender);
+        if (suspended[msg.sender]) revert IssuerIsSuspended(msg.sender);
+        _;
+    }
+
     constructor() {
         _grantRole(DEFAULT_ADMIN_ROLE, msg.sender);
     }
@@ -38,15 +51,33 @@ contract CredentialRegistry is AccessControl {
     // Member 2
 
     function addIssuer(address issuer) external onlyRole(DEFAULT_ADMIN_ROLE) {
-        // TODO
+        if (issuer == address(0)) revert ZeroAddress();
+        if (hasRole(ISSUER_ROLE, issuer)) revert IssuerAlreadyRegistered(issuer);
+
+        suspended[issuer] = false;
+        _grantRole(ISSUER_ROLE, issuer);
+
+        emit IssuerAdded(issuer);
     }
 
     function suspendIssuer(address issuer) external onlyRole(DEFAULT_ADMIN_ROLE) {
-        // TODO
+        if (issuer == address(0)) revert ZeroAddress();
+        if (!hasRole(ISSUER_ROLE, issuer)) revert NotAnIssuer(issuer);
+        if (suspended[issuer]) revert IssuerAlreadySuspended(issuer);
+
+        suspended[issuer] = true;
+
+        emit IssuerSuspended(issuer);
     }
 
     function reinstateIssuer(address issuer) external onlyRole(DEFAULT_ADMIN_ROLE) {
-        // TODO
+        if (issuer == address(0)) revert ZeroAddress();
+        if (!hasRole(ISSUER_ROLE, issuer)) revert NotAnIssuer(issuer);
+        if (!suspended[issuer]) revert IssuerNotSuspended(issuer);
+
+        suspended[issuer] = false;
+
+        emit IssuerReinstated(issuer);
     }
 
     // member 1
