@@ -37,6 +37,9 @@ contract CredentialRegistry is AccessControl {
     error IssuerAlreadySuspended(address issuer);
     error IssuerNotSuspended(address issuer);
     error IssuerIsSuspended(address issuer);
+    error ZeroHash();
+    error CredentialAlreadyExists(bytes32 credentialHash);
+    error InvalidExpiry(uint256 expiresAt);
 
     modifier onlyActiveIssuer() {
         if (!hasRole(ISSUER_ROLE, msg.sender)) revert NotAnIssuer(msg.sender);
@@ -80,14 +83,19 @@ contract CredentialRegistry is AccessControl {
         emit IssuerReinstated(issuer);
     }
 
-    // member 1
 
     function issueCredential(bytes32 credentialHash, uint256 expiresAt) external onlyActiveIssuer {
-        // TODO
+        if (credentialHash == bytes32(0)) revert ZeroHash();
+        if (credentials[credentialHash].status != Status.None) revert CredentialAlreadyExists(credentialHash);
+        if (expiresAt != 0 && expiresAt <= block.timestamp) revert InvalidExpiry(expiresAt);
+
+        credentials[credentialHash] = Credential(msg.sender, block.timestamp, expiresAt, Status.Active, 0);
+
+        emit CredentialIssued(credentialHash, msg.sender);
     }
 
     function verifyCredential(bytes32 credentialHash) external view returns (bool) {
-        // TODO: valid = active + not expired
+        return credentials[credentialHash].status == Status.Active && !isExpired(credentialHash);
     }
 
     // member 3
