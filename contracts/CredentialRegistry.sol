@@ -82,7 +82,7 @@ contract CredentialRegistry is AccessControl {
 
     // member 1
 
-    function issueCredential(bytes32 credentialHash, uint256 expiresAt) external onlyRole(ISSUER_ROLE) {
+    function issueCredential(bytes32 credentialHash, uint256 expiresAt) external onlyActiveIssuer {
         // TODO
     }
 
