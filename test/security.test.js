@@ -52,6 +52,19 @@ describe("CredentialRegistry - Security (M4)", function () {
         registry.connect(otherAccount).unpause()
       ).to.be.reverted;
     });
+
+    it("Should block issuing while paused but still allow verifying", async function () {
+      const { registry, otherAccount: issuer } = await loadFixture(deployRegistryFixture);
+      const hash = ethers.id("credential-1");
+
+      await registry.addIssuer(issuer.address);
+      await registry.connect(issuer).issueCredential(hash, 0);
+      await registry.pause();
+
+      await expect(registry.connect(issuer).issueCredential(ethers.id("credential-2"), 0))
+      .to.be.revertedWithCustomError(registry, "EnforcedPause");
+      expect(await registry.verifyCredential(hash)).to.be.true;
+    });
   });
 
   describe("Admin Transfer Delay", function () {

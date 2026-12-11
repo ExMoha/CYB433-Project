@@ -1,11 +1,11 @@
 // SPDX-License-Identifier: MIT
 pragma solidity ^0.8.20;
 
-import "@openzeppelin/contracts/access/AccessControl.sol";
+import "./Security.sol";
 
 // only store a hash of the credential.
 // hash is computed off the chain
-contract CredentialRegistry is AccessControl {
+contract CredentialRegistry is Security {    
     bytes32 public constant ISSUER_ROLE = keccak256("ISSUER_ROLE");
 
     enum Status {
@@ -47,10 +47,6 @@ contract CredentialRegistry is AccessControl {
         _;
     }
 
-    constructor() {
-        _grantRole(DEFAULT_ADMIN_ROLE, msg.sender);
-    }
-
     // Member 2
 
     function addIssuer(address issuer) external onlyRole(DEFAULT_ADMIN_ROLE) {
@@ -84,7 +80,7 @@ contract CredentialRegistry is AccessControl {
     }
 
 
-    function issueCredential(bytes32 credentialHash, uint256 expiresAt) external onlyActiveIssuer {
+    function issueCredential(bytes32 credentialHash, uint256 expiresAt) external onlyActiveIssuer whenNotPaused {
         if (credentialHash == bytes32(0)) revert ZeroHash();
         if (credentials[credentialHash].status != Status.None) revert CredentialAlreadyExists(credentialHash);
         if (expiresAt != 0 && expiresAt <= block.timestamp) revert InvalidExpiry(expiresAt);
