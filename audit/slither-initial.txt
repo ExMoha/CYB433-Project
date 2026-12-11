@@ -1,0 +1,331 @@
+﻿'npx hardhat clean' running (wd: C:\Users\yamen\Downloads\CYB433-Project-master\CYB433-Project-master)
+'npx hardhat clean --global' running (wd: C:\Users\yamen\Downloads\CYB433-Project-master\CYB433-Project-master)
+python : --- Logging error ---
+At line:1 char:1
++ python -m slither . --compile-force-framework hardhat *> .\audit\slit ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (--- Logging error ---:String) [], RemoteEx 
+   ception
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+Traceback (most recent call last):
+  File 
+"C:\Users\yamen\AppData\Local\Programs\Python\Python312\Lib\logging\__init__.py", line 
+1163, in emit
+    stream.write(msg + self.terminator)
+  File 
+"C:\Users\yamen\AppData\Local\Programs\Python\Python312\Lib\encodings\cp1252.py", line 
+19, in encode
+    return codecs.charmap_encode(input,self.errors,encoding_table)[0]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+UnicodeEncodeError: 'charmap' codec can't encode character '\u25c7' in position 27: 
+character maps to <undefined>
+Call stack:
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "C:\Users\yamen\AppData\Local\Programs\Python\Python312\Lib\site-packages\slither
+\__main__.py", line 1058, in <module>
+    main()
+  File "C:\Users\yamen\AppData\Local\Programs\Python\Python312\Lib\site-packages\slither
+\__main__.py", line 815, in main
+    main_impl(all_detector_classes=detectors, all_printer_classes=printers)
+  File "C:\Users\yamen\AppData\Local\Programs\Python\Python312\Lib\site-packages\slither
+\__main__.py", line 936, in main_impl
+    ) = process_all(filename, args, detector_classes, printer_classes)
+  File "C:\Users\yamen\AppData\Local\Programs\Python\Python312\Lib\site-packages\slither
+\__main__.py", line 100, in process_all
+    compilations = compile_all(target, **vars(args))
+  File "C:\Users\yamen\AppData\Local\Programs\Python\Python312\Lib\site-packages\crytic_
+compile\crytic_compile.py", line 870, in compile_all
+    compilations.append(CryticCompile(target, **kwargs))
+  File "C:\Users\yamen\AppData\Local\Programs\Python\Python312\Lib\site-packages\crytic_
+compile\crytic_compile.py", line 279, in __init__
+    self._compile(**kwargs)
+  File "C:\Users\yamen\AppData\Local\Programs\Python\Python312\Lib\site-packages\crytic_
+compile\crytic_compile.py", line 725, in _compile
+    self._platform.compile(self, **kwargs)
+  File "C:\Users\yamen\AppData\Local\Programs\Python\Python312\Lib\site-packages\crytic_
+compile\platform\hardhat.py", line 213, in compile
+    detected_paths = self._get_hardhat_paths(base_cmd, kwargs)
+  File "C:\Users\yamen\AppData\Local\Programs\Python\Python312\Lib\site-packages\crytic_
+compile\platform\hardhat.py", line 336, in _get_hardhat_paths
+    config_str = self._run_hardhat_console(base_cmd, print_paths)
+  File "C:\Users\yamen\AppData\Local\Programs\Python\Python312\Lib\site-packages\crytic_
+compile\platform\hardhat.py", line 381, in _run_hardhat_console
+    LOGGER.info("Problem executing hardhat: %s", stderr)
+Message: 'Problem executing hardhat: %s'
+Arguments: ('\u25c7 injected env (0) from .env\n\u25c7 injected env (0) from .env\n',)
+'npx hardhat compile --force' running (wd: C:\Users\yamen\Downloads\CYB433-Project-master\CYB433-Project-master)
+INFO:Detectors:
+Detector: incorrect-exp
+Math.mulDiv(uint256,uint256,uint256) 
+(node_modules/@openzeppelin/contracts/utils/math/Math.sol#206-277) has bitwise-xor 
+operator ^ instead of the exponentiation operator **: 
+	 - inverse = (3 * denominator) ^ 2 
+(node_modules/@openzeppelin/contracts/utils/math/Math.sol#259)
+Reference: 
+https://github.com/crytic/slither/wiki/Detector-Documentation#incorrect-exponentiation
+INFO:Detectors:
+Detector: divide-before-multiply
+Math.mulDiv(uint256,uint256,uint256) 
+(node_modules/@openzeppelin/contracts/utils/math/Math.sol#206-277) performs a 
+multiplication on the result of a division:
+	- denominator = denominator / twos 
+(node_modules/@openzeppelin/contracts/utils/math/Math.sol#244)
+	- inverse = (3 * denominator) ^ 2 
+(node_modules/@openzeppelin/contracts/utils/math/Math.sol#259)
+Math.mulDiv(uint256,uint256,uint256) 
+(node_modules/@openzeppelin/contracts/utils/math/Math.sol#206-277) performs a 
+multiplication on the result of a division:
+	- denominator = denominator / twos 
+(node_modules/@openzeppelin/contracts/utils/math/Math.sol#244)
+	- inverse *= 2 - denominator * inverse 
+(node_modules/@openzeppelin/contracts/utils/math/Math.sol#263)
+Math.mulDiv(uint256,uint256,uint256) 
+(node_modules/@openzeppelin/contracts/utils/math/Math.sol#206-277) performs a 
+multiplication on the result of a division:
+	- denominator = denominator / twos 
+(node_modules/@openzeppelin/contracts/utils/math/Math.sol#244)
+	- inverse *= 2 - denominator * inverse 
+(node_modules/@openzeppelin/contracts/utils/math/Math.sol#264)
+Math.mulDiv(uint256,uint256,uint256) 
+(node_modules/@openzeppelin/contracts/utils/math/Math.sol#206-277) performs a 
+multiplication on the result of a division:
+	- denominator = denominator / twos 
+(node_modules/@openzeppelin/contracts/utils/math/Math.sol#244)
+	- inverse *= 2 - denominator * inverse 
+(node_modules/@openzeppelin/contracts/utils/math/Math.sol#265)
+Math.mulDiv(uint256,uint256,uint256) 
+(node_modules/@openzeppelin/contracts/utils/math/Math.sol#206-277) performs a 
+multiplication on the result of a division:
+	- denominator = denominator / twos 
+(node_modules/@openzeppelin/contracts/utils/math/Math.sol#244)
+	- inverse *= 2 - denominator * inverse 
+(node_modules/@openzeppelin/contracts/utils/math/Math.sol#266)
+Math.mulDiv(uint256,uint256,uint256) 
+(node_modules/@openzeppelin/contracts/utils/math/Math.sol#206-277) performs a 
+multiplication on the result of a division:
+	- denominator = denominator / twos 
+(node_modules/@openzeppelin/contracts/utils/math/Math.sol#244)
+	- inverse *= 2 - denominator * inverse 
+(node_modules/@openzeppelin/contracts/utils/math/Math.sol#267)
+Math.mulDiv(uint256,uint256,uint256) 
+(node_modules/@openzeppelin/contracts/utils/math/Math.sol#206-277) performs a 
+multiplication on the result of a division:
+	- denominator = denominator / twos 
+(node_modules/@openzeppelin/contracts/utils/math/Math.sol#244)
+	- inverse *= 2 - denominator * inverse 
+(node_modules/@openzeppelin/contracts/utils/math/Math.sol#268)
+Math.mulDiv(uint256,uint256,uint256) 
+(node_modules/@openzeppelin/contracts/utils/math/Math.sol#206-277) performs a 
+multiplication on the result of a division:
+	- low = low / twos (node_modules/@openzeppelin/contracts/utils/math/Math.sol#247)
+	- result = low * inverse (node_modules/@openzeppelin/contracts/utils/math/Math.sol#274)
+Math.invMod(uint256,uint256) 
+(node_modules/@openzeppelin/contracts/utils/math/Math.sol#317-363) performs a 
+multiplication on the result of a division:
+	- quotient = gcd / remainder 
+(node_modules/@openzeppelin/contracts/utils/math/Math.sol#339)
+	- (gcd,remainder) = (remainder,gcd - remainder * quotient) 
+(node_modules/@openzeppelin/contracts/utils/math/Math.sol#341-348)
+Reference: 
+https://github.com/crytic/slither/wiki/Detector-Documentation#divide-before-multiply
+INFO:Detectors:
+Detector: timestamp
+AccessControlDefaultAdminRules.renounceRole(bytes32,address) (node_modules/@openzeppelin
+/contracts/access/extensions/AccessControlDefaultAdminRules.sol#111-120) uses timestamp 
+for comparisons
+	Dangerous comparisons:
+	- role == DEFAULT_ADMIN_ROLE && account == defaultAdmin() (node_modules/@openzeppelin/c
+ontracts/access/extensions/AccessControlDefaultAdminRules.sol#112)
+	- newDefaultAdmin != address(0) || ! _isScheduleSet(schedule) || ! 
+_hasSchedulePassed(schedule) (node_modules/@openzeppelin/contracts/access/extensions/Acc
+essControlDefaultAdminRules.sol#114)
+AccessControlDefaultAdminRules._grantRole(bytes32,address) (node_modules/@openzeppelin/c
+ontracts/access/extensions/AccessControlDefaultAdminRules.sol#131-139) uses timestamp 
+for comparisons
+	Dangerous comparisons:
+	- defaultAdmin() != address(0) (node_modules/@openzeppelin/contracts/access/extensions/
+AccessControlDefaultAdminRules.sol#133)
+AccessControlDefaultAdminRules._revokeRole(bytes32,address) (node_modules/@openzeppelin/
+contracts/access/extensions/AccessControlDefaultAdminRules.sol#142-147) uses timestamp 
+for comparisons
+	Dangerous comparisons:
+	- role == DEFAULT_ADMIN_ROLE && account == defaultAdmin() (node_modules/@openzeppelin/c
+ontracts/access/extensions/AccessControlDefaultAdminRules.sol#143)
+AccessControlDefaultAdminRules.defaultAdminDelay() (node_modules/@openzeppelin/contracts
+/access/extensions/AccessControlDefaultAdminRules.sol#174-177) uses timestamp for 
+comparisons
+	Dangerous comparisons:
+	- (_isScheduleSet(schedule) && _hasSchedulePassed(schedule)) (node_modules/@openzeppeli
+n/contracts/access/extensions/AccessControlDefaultAdminRules.sol#176)
+AccessControlDefaultAdminRules.pendingDefaultAdminDelay() (node_modules/@openzeppelin/co
+ntracts/access/extensions/AccessControlDefaultAdminRules.sol#180-183) uses timestamp 
+for comparisons
+	Dangerous comparisons:
+	- (_isScheduleSet(schedule) && ! _hasSchedulePassed(schedule)) (node_modules/@openzeppe
+lin/contracts/access/extensions/AccessControlDefaultAdminRules.sol#182)
+AccessControlDefaultAdminRules.acceptDefaultAdminTransfer() (node_modules/@openzeppelin/
+contracts/access/extensions/AccessControlDefaultAdminRules.sol#225-232) uses timestamp 
+for comparisons
+	Dangerous comparisons:
+	- _msgSender() != newDefaultAdmin (node_modules/@openzeppelin/contracts/access/extensio
+ns/AccessControlDefaultAdminRules.sol#227)
+AccessControlDefaultAdminRules._acceptDefaultAdminTransfer() (node_modules/@openzeppelin
+/contracts/access/extensions/AccessControlDefaultAdminRules.sol#239-248) uses timestamp 
+for comparisons
+	Dangerous comparisons:
+	- ! _isScheduleSet(schedule) || ! _hasSchedulePassed(schedule) (node_modules/@openzeppe
+lin/contracts/access/extensions/AccessControlDefaultAdminRules.sol#241)
+AccessControlDefaultAdminRules._isScheduleSet(uint48) (node_modules/@openzeppelin/contra
+cts/access/extensions/AccessControlDefaultAdminRules.sol#362-364) uses timestamp for 
+comparisons
+	Dangerous comparisons:
+	- schedule != 0 (node_modules/@openzeppelin/contracts/access/extensions/AccessControlDe
+faultAdminRules.sol#363)
+AccessControlDefaultAdminRules._hasSchedulePassed(uint48) (node_modules/@openzeppelin/co
+ntracts/access/extensions/AccessControlDefaultAdminRules.sol#369-371) uses timestamp 
+for comparisons
+	Dangerous comparisons:
+	- schedule < block.timestamp (node_modules/@openzeppelin/contracts/access/extensions/Ac
+cessControlDefaultAdminRules.sol#370)
+Reference: https://github.com/crytic/slither/wiki/Detector-Documentation#block-timestamp
+INFO:Detectors:
+Detector: assembly
+Panic.panic(uint256) (node_modules/@openzeppelin/contracts/utils/Panic.sol#50-56) uses 
+assembly
+	- INLINE ASM (node_modules/@openzeppelin/contracts/utils/Panic.sol#51-55)
+Math.add512(uint256,uint256) 
+(node_modules/@openzeppelin/contracts/utils/math/Math.sol#25-30) uses assembly
+	- INLINE ASM (node_modules/@openzeppelin/contracts/utils/math/Math.sol#26-29)
+Math.mul512(uint256,uint256) 
+(node_modules/@openzeppelin/contracts/utils/math/Math.sol#37-46) uses assembly
+	- INLINE ASM (node_modules/@openzeppelin/contracts/utils/math/Math.sol#41-45)
+Math.tryMul(uint256,uint256) 
+(node_modules/@openzeppelin/contracts/utils/math/Math.sol#73-84) uses assembly
+	- INLINE ASM (node_modules/@openzeppelin/contracts/utils/math/Math.sol#76-80)
+Math.tryDiv(uint256,uint256) 
+(node_modules/@openzeppelin/contracts/utils/math/Math.sol#89-97) uses assembly
+	- INLINE ASM (node_modules/@openzeppelin/contracts/utils/math/Math.sol#92-95)
+Math.tryMod(uint256,uint256) 
+(node_modules/@openzeppelin/contracts/utils/math/Math.sol#102-110) uses assembly
+	- INLINE ASM (node_modules/@openzeppelin/contracts/utils/math/Math.sol#105-108)
+Math.mulDiv(uint256,uint256,uint256) 
+(node_modules/@openzeppelin/contracts/utils/math/Math.sol#206-277) uses assembly
+	- INLINE ASM (node_modules/@openzeppelin/contracts/utils/math/Math.sol#229-236)
+	- INLINE ASM (node_modules/@openzeppelin/contracts/utils/math/Math.sol#242-251)
+Math.tryModExp(uint256,uint256,uint256) 
+(node_modules/@openzeppelin/contracts/utils/math/Math.sol#411-435) uses assembly
+	- INLINE ASM (node_modules/@openzeppelin/contracts/utils/math/Math.sol#413-434)
+Math.tryModExp(bytes,bytes,bytes) 
+(node_modules/@openzeppelin/contracts/utils/math/Math.sol#451-473) uses assembly
+	- INLINE ASM (node_modules/@openzeppelin/contracts/utils/math/Math.sol#463-472)
+Math._zeroBytes(bytes) 
+(node_modules/@openzeppelin/contracts/utils/math/Math.sol#478-490) uses assembly
+	- INLINE ASM (node_modules/@openzeppelin/contracts/utils/math/Math.sol#482-484)
+Math.log2(uint256) (node_modules/@openzeppelin/contracts/utils/math/Math.sol#619-658) 
+uses assembly
+	- INLINE ASM (node_modules/@openzeppelin/contracts/utils/math/Math.sol#655-657)
+SafeCast.toUint(bool) 
+(node_modules/@openzeppelin/contracts/utils/math/SafeCast.sol#1157-1161) uses assembly
+	- INLINE ASM (node_modules/@openzeppelin/contracts/utils/math/SafeCast.sol#1158-1160)
+Reference: https://github.com/crytic/slither/wiki/Detector-Documentation#assembly-usage
+INFO:Detectors:
+Detector: pragma
+3 different versions of Solidity are used:
+	- Version constraint ^0.8.20 is used by:
+		-^0.8.20 (node_modules/@openzeppelin/contracts/access/AccessControl.sol#4)
+		-^0.8.20 (node_modules/@openzeppelin/contracts/access/extensions/AccessControlDefaultA
+dminRules.sol#4)
+		-^0.8.20 (node_modules/@openzeppelin/contracts/utils/Context.sol#4)
+		-^0.8.20 (node_modules/@openzeppelin/contracts/utils/Panic.sol#4)
+		-^0.8.20 (node_modules/@openzeppelin/contracts/utils/Pausable.sol#4)
+		-^0.8.20 (node_modules/@openzeppelin/contracts/utils/introspection/ERC165.sol#4)
+		-^0.8.20 (node_modules/@openzeppelin/contracts/utils/math/Math.sol#4)
+		-^0.8.20 (node_modules/@openzeppelin/contracts/utils/math/SafeCast.sol#5)
+		-^0.8.20 (contracts/CredentialRegistry.sol#2)
+		-^0.8.20 (contracts/Security.sol#3)
+	- Version constraint >=0.8.4 is used by:
+		->=0.8.4 (node_modules/@openzeppelin/contracts/access/IAccessControl.sol#4)
+		->=0.8.4 (node_modules/@openzeppelin/contracts/access/extensions/IAccessControlDefault
+AdminRules.sol#4)
+	- Version constraint >=0.4.16 is used by:
+		->=0.4.16 (node_modules/@openzeppelin/contracts/interfaces/IERC5313.sol#4)
+		->=0.4.16 (node_modules/@openzeppelin/contracts/utils/introspection/IERC165.sol#4)
+Reference: https://github.com/crytic/slither/wiki/Detector-Documentation#different-pragm
+a-directives-are-used
+INFO:Detectors:
+Detector: solc-version
+Version constraint ^0.8.20 contains known severe issues 
+(https://solidity.readthedocs.io/en/latest/bugs.html)
+	- VerbatimInvalidDeduplication
+	- FullInlinerNonExpressionSplitArgumentEvaluationOrder
+	- MissingSideEffectsOnSelectorAccess.
+It is used by:
+	- ^0.8.20 (node_modules/@openzeppelin/contracts/access/AccessControl.sol#4)
+	- ^0.8.20 (node_modules/@openzeppelin/contracts/access/extensions/AccessControlDefaultA
+dminRules.sol#4)
+	- ^0.8.20 (node_modules/@openzeppelin/contracts/utils/Context.sol#4)
+	- ^0.8.20 (node_modules/@openzeppelin/contracts/utils/Panic.sol#4)
+	- ^0.8.20 (node_modules/@openzeppelin/contracts/utils/Pausable.sol#4)
+	- ^0.8.20 (node_modules/@openzeppelin/contracts/utils/introspection/ERC165.sol#4)
+	- ^0.8.20 (node_modules/@openzeppelin/contracts/utils/math/Math.sol#4)
+	- ^0.8.20 (node_modules/@openzeppelin/contracts/utils/math/SafeCast.sol#5)
+	- ^0.8.20 (contracts/CredentialRegistry.sol#2)
+	- ^0.8.20 (contracts/Security.sol#3)
+Version constraint >=0.8.4 contains known severe issues 
+(https://solidity.readthedocs.io/en/latest/bugs.html)
+	- FullInlinerNonExpressionSplitArgumentEvaluationOrder
+	- MissingSideEffectsOnSelectorAccess
+	- AbiReencodingHeadOverflowWithStaticArrayCleanup
+	- DirtyBytesArrayToStorage
+	- DataLocationChangeInInternalOverride
+	- NestedCalldataArrayAbiReencodingSizeValidation
+	- SignedImmutables.
+It is used by:
+	- >=0.8.4 (node_modules/@openzeppelin/contracts/access/IAccessControl.sol#4)
+	- >=0.8.4 (node_modules/@openzeppelin/contracts/access/extensions/IAccessControlDefault
+AdminRules.sol#4)
+Version constraint >=0.4.16 contains known severe issues 
+(https://solidity.readthedocs.io/en/latest/bugs.html)
+	- DirtyBytesArrayToStorage
+	- ABIDecodeTwoDimensionalArrayMemory
+	- KeccakCaching
+	- EmptyByteArrayCopy
+	- DynamicArrayCleanup
+	- ImplicitConstructorCallvalueCheck
+	- TupleAssignmentMultiStackSlotComponents
+	- MemoryArrayCreationOverflow
+	- privateCanBeOverridden
+	- SignedArrayStorageCopy
+	- ABIEncoderV2StorageArrayWithMultiSlotElement
+	- DynamicConstructorArgumentsClippedABIV2
+	- UninitializedFunctionPointerInConstructor_0.4.x
+	- IncorrectEventSignatureInLibraries_0.4.x
+	- ExpExponentCleanup
+	- NestedArrayFunctionCallDecoder
+	- ZeroFunctionSelector.
+It is used by:
+	- >=0.4.16 (node_modules/@openzeppelin/contracts/interfaces/IERC5313.sol#4)
+	- >=0.4.16 (node_modules/@openzeppelin/contracts/utils/introspection/IERC165.sol#4)
+Reference: https://github.com/crytic/slither/wiki/Detector-Documentation#incorrect-versi
+ons-of-solidity
+INFO:Detectors:
+Detector: too-many-digits
+Math.log2(uint256) (node_modules/@openzeppelin/contracts/utils/math/Math.sol#619-658) 
+uses literals with too many digits:
+	- r = r | byte(uint256,uint256)(x >> 
+r,0x0000010102020202030303030303030300000000000000000000000000000000) 
+(node_modules/@openzeppelin/contracts/utils/math/Math.sol#656)
+Reference: https://github.com/crytic/slither/wiki/Detector-Documentation#too-many-digits
+INFO:Detectors:
+Detector: unindexed-event-address
+Event Pausable.Paused(address) 
+(node_modules/@openzeppelin/contracts/utils/Pausable.sol#23) has address parameters but 
+no indexed parameters
+Event Pausable.Unpaused(address) 
+(node_modules/@openzeppelin/contracts/utils/Pausable.sol#28) has address parameters but 
+no indexed parameters
+Reference: https://github.com/crytic/slither/wiki/Detector-Documentation#unindexed-event
+-address-parameters
+INFO:Slither:. analyzed (14 contracts with 102 detectors), 38 result(s) found
