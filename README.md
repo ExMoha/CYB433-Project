@@ -14,7 +14,7 @@ putting graduates personal data on-chain (only storing keccak256 hashes).
 | 5 | Gas optimization | The optimization pass (struct packing, custom errors, `immutable`, caching storage reads) | Keeps all tests passing after the optimizations | Gas analysis: before/after table with the technique behind each saving | Gas report before and after |
 | 6 | Deployment and privacy | `scripts/deploy.js`, `scripts/hashCredential.js` (computes the credential hash off-chain) | The off-chain hash matches what verification expects | Industry analysis: public ledger vs central database, trade-offs, what stays off-chain | Deploy terminal output, Etherscan green checkmark |
 | 7 | Replacement and final report | `replaceCredential`: issue a corrected credential that points to the old one, which gets marked as replaced | Replacement flow | Puts the PDF together + AI-use declaration | — |
-| 8 | Batch issuance and live interaction | `issueCredentials(bytes32[] calldata, uint256)` for issuing a whole class at once, `scripts/interact.js` (3+ live transactions) | Batch issuance, whole batch fails on one bad hash, suspended/paused blocked | Evidence: live transactions with Etherscan links | Etherscan transactions |
+| 8 | Batch issuance | `issueCredentials(bytes32[] calldata, uint256)` for issuing a whole class at once | Batch issuance, whole batch fails on one bad hash, suspended/paused blocked | Evidence: live transactions with Etherscan links | Etherscan transactions |
 
 ## Order of work
 
