@@ -16,7 +16,7 @@ contract CredentialRegistry is Security {
 
     struct Credential {
         address issuer;
-        uint256 issuedAt;
+        uint64 issuedAt; // packed with issuer in one storage slot
         uint256 expiresAt; // 0 = no expiry
         Status status;
         uint8 revokeReason;
@@ -82,10 +82,15 @@ contract CredentialRegistry is Security {
 
     function issueCredential(bytes32 credentialHash, uint256 expiresAt) external onlyActiveIssuer whenNotPaused {
         if (credentialHash == bytes32(0)) revert ZeroHash();
-        if (credentials[credentialHash].status != Status.None) revert CredentialAlreadyExists(credentialHash);
+        Credential storage credential = credentials[credentialHash];
+        if (credential.status != Status.None) revert CredentialAlreadyExists(credentialHash);
         if (expiresAt != 0 && expiresAt <= block.timestamp) revert InvalidExpiry(expiresAt);
 
-        credentials[credentialHash] = Credential(msg.sender, block.timestamp, expiresAt, Status.Active, 0);
+        credential.issuer = msg.sender;
+        credential.issuedAt = uint64(block.timestamp);
+        credential.expiresAt = expiresAt;
+        credential.status = Status.Active;
+        credential.revokeReason = 0;
 
         emit CredentialIssued(credentialHash, msg.sender);
     }
@@ -113,14 +118,22 @@ contract CredentialRegistry is Security {
         if (length == 0) revert EmptyBatch();
         if (expiresAt != 0 && expiresAt <= block.timestamp) revert InvalidExpiry(expiresAt);
 
+        address issuer = msg.sender;
+        uint64 issuedAt = uint64(block.timestamp);
+
         for (uint256 i = 0; i < length; ) {
             bytes32 credentialHash = credentialHashes[i];
             if (credentialHash == bytes32(0)) revert ZeroHash();
-            if (credentials[credentialHash].status != Status.None) revert CredentialAlreadyExists(credentialHash);
+            Credential storage credential = credentials[credentialHash];
+            if (credential.status != Status.None) revert CredentialAlreadyExists(credentialHash);
 
-            credentials[credentialHash] = Credential(msg.sender, block.timestamp, expiresAt, Status.Active, 0);
+            credential.issuer = issuer;
+            credential.issuedAt = issuedAt;
+            credential.expiresAt = expiresAt;
+            credential.status = Status.Active;
+            credential.revokeReason = 0;
 
-            emit CredentialIssued(credentialHash, msg.sender);
+            emit CredentialIssued(credentialHash, issuer);
 
             unchecked {
                 ++i;
@@ -129,7 +142,4 @@ contract CredentialRegistry is Security {
     }
 }
 
-
-
-    
 
