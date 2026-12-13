@@ -16,5 +16,9 @@ module.exports = {
     },
   },
   etherscan: { apiKey: ETHERSCAN_API_KEY || "" },
-  gasReporter: { enabled: process.env.REPORT_GAS === "true" },
+  gasReporter: {
+    enabled: process.env.REPORT_GAS === "true",
+    outputFile: process.env.GAS_REPORT_FILE,
+    noColors: true,
+  },
 };

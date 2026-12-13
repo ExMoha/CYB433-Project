@@ -16,10 +16,10 @@ contract CredentialRegistry is Security {
 
     struct Credential {
         address issuer;
-        uint64 issuedAt; // packed with issuer in one storage slot
-        uint256 expiresAt; // 0 = no expiry
+        uint64 issuedAt;
         Status status;
         uint8 revokeReason;
+        uint256 expiresAt; // 0 = no expiry
     }
 
     mapping(bytes32 => Credential) public credentials;
