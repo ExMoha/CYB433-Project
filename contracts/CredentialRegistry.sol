@@ -11,7 +11,8 @@ contract CredentialRegistry is Security {
     enum Status {
         None,
         Active,
-        Revoked
+        Revoked,
+        Replaced
     }
 
     struct Credential {
@@ -20,6 +21,8 @@ contract CredentialRegistry is Security {
         Status status;
         uint8 revokeReason;
         uint256 expiresAt; // 0 = no expiry
+        bytes32 replaces; // hash of the credential to replace
+        bytes32 replacedBy; // hash of the new credential
     }
 
     mapping(bytes32 => Credential) public credentials;
@@ -30,6 +33,7 @@ contract CredentialRegistry is Security {
     event IssuerReinstated(address indexed issuer);
     event CredentialIssued(bytes32 indexed credentialHash, address indexed issuer);
     event CredentialRevoked(bytes32 indexed credentialHash, uint8 reason);
+    event CredentialReplaced(bytes32 indexed oldCredentialHash, bytes32 indexed newCredentialHash, address indexed issuer);
 
     error ZeroAddress();
     error IssuerAlreadyRegistered(address issuer);
@@ -41,6 +45,9 @@ contract CredentialRegistry is Security {
     error CredentialAlreadyExists(bytes32 credentialHash);
     error InvalidExpiry(uint256 expiresAt);
     error EmptyBatch();
+    error CredentialNotActive(bytes32 credentialHash);
+    error NotCredentialIssuer(bytes32 credentialHash, address caller);
+    error SameCredentialHash();
 
     modifier onlyActiveIssuer() {
         if (!hasRole(ISSUER_ROLE, msg.sender)) revert NotAnIssuer(msg.sender);
@@ -86,6 +93,24 @@ contract CredentialRegistry is Security {
 
     function verifyCredential(bytes32 credentialHash) external view returns (bool) {
         return credentials[credentialHash].status == Status.Active && !isExpired(credentialHash);
+    }
+
+    // member 7
+
+    function replaceCredential(bytes32 oldCredentialHash, bytes32 newCredentialHash, uint256 expiresAt) external onlyActiveIssuer whenNotPaused {
+        if (oldCredentialHash == newCredentialHash) revert SameCredentialHash();
+
+        Credential storage oldCredential = credentials[oldCredentialHash];
+        if (oldCredential.status != Status.Active || isExpired(oldCredentialHash)) revert CredentialNotActive(oldCredentialHash);
+        if (oldCredential.issuer != msg.sender) revert NotCredentialIssuer(oldCredentialHash, msg.sender);
+
+        _issue(newCredentialHash, expiresAt);
+
+        credentials[newCredentialHash].replaces = oldCredentialHash;
+        oldCredential.status = Status.Replaced;
+        oldCredential.replacedBy = newCredentialHash;
+
+        emit CredentialReplaced(oldCredentialHash, newCredentialHash, msg.sender);
     }
 
     // member 3
