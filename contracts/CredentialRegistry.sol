@@ -5,7 +5,7 @@ import "./Security.sol";
 
 // only store a hash of the credential.
 // hash is computed off the chain
-contract CredentialRegistry is Security {    
+contract CredentialRegistry is Security {
     bytes32 public constant ISSUER_ROLE = keccak256("ISSUER_ROLE");
 
     enum Status {
@@ -40,6 +40,7 @@ contract CredentialRegistry is Security {
     error ZeroHash();
     error CredentialAlreadyExists(bytes32 credentialHash);
     error InvalidExpiry(uint256 expiresAt);
+    error EmptyBatch();
 
     modifier onlyActiveIssuer() {
         if (!hasRole(ISSUER_ROLE, msg.sender)) revert NotAnIssuer(msg.sender);
@@ -79,20 +80,8 @@ contract CredentialRegistry is Security {
         emit IssuerReinstated(issuer);
     }
 
-
     function issueCredential(bytes32 credentialHash, uint256 expiresAt) external onlyActiveIssuer whenNotPaused {
-        if (credentialHash == bytes32(0)) revert ZeroHash();
-        Credential storage credential = credentials[credentialHash];
-        if (credential.status != Status.None) revert CredentialAlreadyExists(credentialHash);
-        if (expiresAt != 0 && expiresAt <= block.timestamp) revert InvalidExpiry(expiresAt);
-
-        credential.issuer = msg.sender;
-        credential.issuedAt = uint64(block.timestamp);
-        credential.expiresAt = expiresAt;
-        credential.status = Status.Active;
-        credential.revokeReason = 0;
-
-        emit CredentialIssued(credentialHash, msg.sender);
+        _issue(credentialHash, expiresAt);
     }
 
     function verifyCredential(bytes32 credentialHash) external view returns (bool) {
@@ -109,37 +98,28 @@ contract CredentialRegistry is Security {
         // TODO
     }
 
-    // Member 8: Batch Issuance
-
-    error EmptyBatch();
+    // Member 8
 
     function issueCredentials(bytes32[] calldata credentialHashes, uint256 expiresAt) external onlyActiveIssuer whenNotPaused {
-        uint256 length = credentialHashes.length;
-        if (length == 0) revert EmptyBatch();
-        if (expiresAt != 0 && expiresAt <= block.timestamp) revert InvalidExpiry(expiresAt);
+        if (credentialHashes.length == 0) revert EmptyBatch();
 
-        address issuer = msg.sender;
-        uint64 issuedAt = uint64(block.timestamp);
-
-        for (uint256 i = 0; i < length; ) {
-            bytes32 credentialHash = credentialHashes[i];
-            if (credentialHash == bytes32(0)) revert ZeroHash();
-            Credential storage credential = credentials[credentialHash];
-            if (credential.status != Status.None) revert CredentialAlreadyExists(credentialHash);
-
-            credential.issuer = issuer;
-            credential.issuedAt = issuedAt;
-            credential.expiresAt = expiresAt;
-            credential.status = Status.Active;
-            credential.revokeReason = 0;
-
-            emit CredentialIssued(credentialHash, issuer);
-
-            unchecked {
-                ++i;
-            }
+        for (uint256 i = 0; i < credentialHashes.length; i++) {
+            _issue(credentialHashes[i], expiresAt);
         }
     }
+
+    // shared by M1 and M8
+    function _issue(bytes32 credentialHash, uint256 expiresAt) private {
+        if (credentialHash == bytes32(0)) revert ZeroHash();
+        Credential storage credential = credentials[credentialHash];
+        if (credential.status != Status.None) revert CredentialAlreadyExists(credentialHash);
+        if (expiresAt != 0 && expiresAt <= block.timestamp) revert InvalidExpiry(expiresAt);
+
+        credential.issuer = msg.sender;
+        credential.issuedAt = uint64(block.timestamp);
+        credential.expiresAt = expiresAt;
+        credential.status = Status.Active;
+
+        emit CredentialIssued(credentialHash, msg.sender);
+    }
 }
-
-

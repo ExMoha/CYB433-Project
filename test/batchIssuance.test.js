@@ -46,6 +46,11 @@ describe("CredentialRegistry - Batch Issuance (Member 8)", function () {
     // Ensure hash1 was NOT saved because the whole transaction reverted
     expect(await registry.verifyCredential(hash1)).to.be.false;
 
+    // Reject duplicated hash in a batch
+    await expect(registry.connect(issuer).issueCredentials([hash1, hash1], 0))
+      .to.be.revertedWithCustomError(registry, "CredentialAlreadyExists")
+      .withArgs(hash1);
+    
     // Also reject if any element in the batch is ZeroHash
     await expect(registry.connect(issuer).issueCredentials([hash1, ethers.ZeroHash], 0))
       .to.be.revertedWithCustomError(registry, "ZeroHash");
