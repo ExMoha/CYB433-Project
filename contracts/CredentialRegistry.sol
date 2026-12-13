@@ -103,4 +103,33 @@ contract CredentialRegistry is Security {
     function isExpired(bytes32 credentialHash) public view returns (bool) {
         // TODO
     }
+
+    // Member 8: Batch Issuance
+
+    error EmptyBatch();
+
+    function issueCredentials(bytes32[] calldata credentialHashes, uint256 expiresAt) external onlyActiveIssuer whenNotPaused {
+        uint256 length = credentialHashes.length;
+        if (length == 0) revert EmptyBatch();
+        if (expiresAt != 0 && expiresAt <= block.timestamp) revert InvalidExpiry(expiresAt);
+
+        for (uint256 i = 0; i < length; ) {
+            bytes32 credentialHash = credentialHashes[i];
+            if (credentialHash == bytes32(0)) revert ZeroHash();
+            if (credentials[credentialHash].status != Status.None) revert CredentialAlreadyExists(credentialHash);
+
+            credentials[credentialHash] = Credential(msg.sender, block.timestamp, expiresAt, Status.Active, 0);
+
+            emit CredentialIssued(credentialHash, msg.sender);
+
+            unchecked {
+                ++i;
+            }
+        }
+    }
 }
+
+
+
+    
+
