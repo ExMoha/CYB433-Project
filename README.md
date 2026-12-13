@@ -1,66 +1,31 @@
-# CYB433 Project – Academic Credentials Registry
+# Member 7 – Credential Replacement
 
-Ethereum smart contract for issuing, verifying and revoking university credentials without
-putting graduates personal data on-chain (only storing keccak256 hashes).
+This folder contains only Member 7's contribution. It does not replace or include the full project.
 
-## Roles
+## Files
+- `member7.patch`: adds the replacement status, relationship fields, event, custom errors, and `replaceCredential` function to the original `contracts/CredentialRegistry.sol`.
+- `test/replacement.test.js`: tests the replacement flow.
 
-| # | Role | Code | Tests | Report | Screenshots |
-|---|---|---|---|---|---|
-| 1 | Leader: issue and verify | `Credential` struct, `issueCredential`, `verifyCredential` | Issue/verify, success and failure | System architecture: entities diagram, data model | — |
-| 2 | Access control | Add/suspend/reinstate issuer, modifiers, input checks and validation | Outsiders rejected, suspended issuer blocked | Access-control matrix | — |
-| 3 | Lifecycle and coverage | `revokeCredential` with a reason code, expiry, `isExpired`, blocking invalid status changes | Every status change, expiry with `time.increase()`, + extra edge cases to reach ≥85% coverage | State diagram | All tests passing, coverage summary |
-| 4 | Security | Emergency pause (`Pausable`), admin handover protection (`AccessControlDefaultAdminRules`) | Pause/unpause, admin handover delay | Pre deployment audit: Slither outputs and findings table | Slither initial and final runs |
-| 5 | Gas optimization | The optimization pass (struct packing, custom errors, `immutable`, caching storage reads) | Keeps all tests passing after the optimizations | Gas analysis: before/after table with the technique behind each saving | Gas report before and after |
-| 6 | Deployment and privacy | `scripts/deploy.js`, `scripts/hashCredential.js` (computes the credential hash off-chain) | The off-chain hash matches what verification expects | Industry analysis: public ledger vs central database, trade-offs, what stays off-chain | Deploy terminal output, Etherscan green checkmark |
-| 7 | Replacement and final report | `replaceCredential`: issue a corrected credential that points to the old one, which gets marked as replaced | Replacement flow | Puts the PDF together + AI-use declaration | — |
-| 8 | Batch issuance | `issueCredentials(bytes32[] calldata, uint256)` for issuing a whole class at once | Batch issuance, whole batch fails on one bad hash, suspended/paused blocked | Evidence: live transactions with Etherscan links | Etherscan transactions |
-
-## Order of work
-
-```mermaid
-flowchart TD
-    subgraph S1[" "]
-        direction LR
-        A["M4: Admin role"]
-        B["M6: Test deploy"]
-    end
-    subgraph S2[" "]
-        direction LR
-        C["M1: Issue & verify"]
-        D["M2: Access control"]
-        E["M3: Revoke & expiry"]
-        F["M8: Batch issuance"]
-        G["M7: Replacement"]
-    end
-    subgraph S3[" "]
-        direction LR
-        H["M5: Gas pass"]
-        I["M3: Coverage"]
-    end
-    S1 --> S2 --> S3
-    S3 --> J["M4: Final Slither"]
-    J --> K["M6: Deploy & verify"]
-    K --> N["M8: Live transactions"]
-    N --> L["M7: Report & check"]
-    L --> M(["Submit"])
-```
-
-## Setup
-
-Requires Node.js 20 or 22.
+## Apply the contract patch
+Run these commands from the root of the original project:
 
 ```bash
-npm install
-npm test
-npm run coverage
-REPORT_GAS=true npx hardhat test
-slither . --filter-paths node_modules
+git apply --check member7.patch
+git apply member7.patch
 ```
 
-Deploy: copy `.env.example` to `.env`, add keys, then
+Then copy `test/replacement.test.js` into the project's `test/` directory.
+
+## Run the test
 
 ```bash
-npx hardhat run scripts/deploy.js --network sepolia
-npx hardhat verify --network sepolia <ADDRESS>
+npx hardhat test test/replacement.test.js
 ```
+
+## Integration notes
+- The patch is based on the original `CredentialRegistry.sol` supplied with the project.
+- It appends `Replaced` to the existing enum, preserving the numeric values of existing statuses.
+- It appends the two relationship fields to `Credential`.
+- It does not implement or modify Member 3's `revokeCredential` or `isExpired` functions.
+- Tests are provided but have not been executed in this package. Run them after applying the patch in the full project.
+- If the leader has changed the same sections of `CredentialRegistry.sol`, review and merge the patch manually rather than overwriting their work.
