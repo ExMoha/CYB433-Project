@@ -115,42 +115,26 @@ contract CredentialRegistry is Security {
 
     // member 3
 
-    
-// member 3
+    function revokeCredential(bytes32 credentialHash, uint8 reason) external whenNotPaused {
+        Credential storage credential = credentials[credentialHash];
 
-function revokeCredential(bytes32 credentialHash, uint8 reason) external {
-    Credential storage credential = credentials[credentialHash];
+        // only the credential's issuer (if not suspended) or the admin
+        if (!hasRole(DEFAULT_ADMIN_ROLE, msg.sender)) {
+            if (credential.issuer != msg.sender) revert NotCredentialIssuer(credentialHash, msg.sender);
+            if (suspended[msg.sender]) revert IssuerIsSuspended(msg.sender);
+        }
+        if (credential.status != Status.Active) revert CredentialNotActive(credentialHash);
 
-    // Only the credential issuer or admin can revoke it.
-    if (
-        msg.sender != credential.issuer &&
-        !hasRole(DEFAULT_ADMIN_ROLE, msg.sender)
-    ) {
-        revert NotCredentialIssuer(credentialHash, msg.sender);
+        credential.status = Status.Revoked;
+        credential.revokeReason = reason;
+
+        emit CredentialRevoked(credentialHash, reason);
     }
 
-    // Only active credentials can be revoked.
-    if (credential.status != Status.Active) {
-        revert CredentialNotActive(credentialHash);
+    function isExpired(bytes32 credentialHash) public view returns (bool) {
+        uint256 expiresAt = credentials[credentialHash].expiresAt;
+        return expiresAt != 0 && block.timestamp >= expiresAt;
     }
-
-    // Update status and store the revocation reason.
-    credential.status = Status.Revoked;
-    credential.revokeReason = reason;
-
-    emit CredentialRevoked(credentialHash, reason);
-}
-
-function isExpired(bytes32 credentialHash) public view returns (bool) {
-    uint256 expiry = credentials[credentialHash].expiresAt;
-
-    // Zero means the credential has no expiry.
-    if (expiry == 0) {
-        return false;
-    }
-
-    return block.timestamp >= expiry;
-}
 
     // Member 8
 

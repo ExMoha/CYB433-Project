@@ -1,4 +1,3 @@
-
 const { loadFixture, time } = require("@nomicfoundation/hardhat-toolbox/network-helpers");
 const { expect } = require("chai");
 const { ethers } = require("hardhat");
@@ -166,5 +165,26 @@ describe("CredentialRegistry - Lifecycle and Coverage (Member 3)", function () {
     await time.increase(3601);
 
     expect(await registry.verifyCredential(hash)).to.equal(false);
+  });
+
+  it("rejects revocation by a suspended issuer", async function () {
+    const { registry, issuer } = await loadFixture(deployWithIssuerFixture);
+
+    await registry.connect(issuer).issueCredential(hash, 0);
+    await registry.suspendIssuer(issuer.address);
+
+    await expect(registry.connect(issuer).revokeCredential(hash, 1))
+      .to.be.revertedWithCustomError(registry, "IssuerIsSuspended")
+      .withArgs(issuer.address);
+  });
+
+  it("rejects revocation while paused", async function () {
+    const { registry, issuer } = await loadFixture(deployWithIssuerFixture);
+
+    await registry.connect(issuer).issueCredential(hash, 0);
+    await registry.pause();
+
+    await expect(registry.connect(issuer).revokeCredential(hash, 1))
+      .to.be.revertedWithCustomError(registry, "EnforcedPause");
   });
 });
