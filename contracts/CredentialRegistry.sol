@@ -92,9 +92,10 @@ contract CredentialRegistry is Security {
     }
 
     function verifyCredential(bytes32 credentialHash) external view returns (bool) {
-        return credentials[credentialHash].status == Status.Active && !isExpired(credentialHash);
+        if (credentials[credentialHash].status != Status.Active) return false;
+        return !isExpired(credentialHash);    
     }
-
+    
     // member 7
 
     function replaceCredential(bytes32 oldCredentialHash, bytes32 newCredentialHash, uint256 expiresAt) external onlyActiveIssuer whenNotPaused {

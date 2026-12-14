@@ -1,0 +1,19 @@
+'npx hardhat clean' running (wd: E:\Projects\CYB433-Project-main\CYB433-Project)
+'npx hardhat clean --global' running (wd: E:\Projects\CYB433-Project-main\CYB433-Project)
+'npx hardhat compile --force' running (wd: E:\Projects\CYB433-Project-main\CYB433-Project)
+INFO:Detectors:
+Detector: timestamp
+CredentialRegistry.verifyCredential(bytes32) (contracts/CredentialRegistry.sol#94-97) uses timestamp for comparisons
+	Dangerous comparisons:
+	- credentials[credentialHash].status != Status.Active (contracts/CredentialRegistry.sol#95)
+CredentialRegistry.replaceCredential(bytes32,bytes32,uint256) (contracts/CredentialRegistry.sol#101-115) uses timestamp for comparisons
+	Dangerous comparisons:
+	- oldCredential.status != Status.Active || isExpired(oldCredentialHash) (contracts/CredentialRegistry.sol#105)
+CredentialRegistry.isExpired(bytes32) (contracts/CredentialRegistry.sol#135-138) uses timestamp for comparisons
+	Dangerous comparisons:
+	- expiresAt != 0 && block.timestamp >= expiresAt (contracts/CredentialRegistry.sol#137)
+CredentialRegistry._issue(bytes32,uint256) (contracts/CredentialRegistry.sol#151-163) uses timestamp for comparisons
+	Dangerous comparisons:
+	- expiresAt != 0 && expiresAt <= block.timestamp (contracts/CredentialRegistry.sol#155)
+Reference: https://github.com/crytic/slither/wiki/Detector-Documentation#block-timestamp
+INFO:Slither:. analyzed (14 contracts with 102 detectors), 4 result(s) found
