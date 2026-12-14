@@ -40,9 +40,8 @@ flowchart TD
     end
     S1 --> S2 --> S3
     S3 --> J["M4: Final Slither"]
-    J --> K["M6: Deploy & verify"]
-    K --> N["M8: Live transactions"]
-    N --> L["M7: Report & check"]
+    J --> K["M6: Deploy, verify and live transactions"]
+    K --> L["M7: Report and check"]
     L --> M(["Submit"])
 ```
 
