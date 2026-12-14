@@ -115,13 +115,42 @@ contract CredentialRegistry is Security {
 
     // member 3
 
-    function revokeCredential(bytes32 credentialHash, uint8 reason) external {
-        // TODO: only the issuer of this credential or the admin
+    
+// member 3
+
+function revokeCredential(bytes32 credentialHash, uint8 reason) external {
+    Credential storage credential = credentials[credentialHash];
+
+    // Only the credential issuer or admin can revoke it.
+    if (
+        msg.sender != credential.issuer &&
+        !hasRole(DEFAULT_ADMIN_ROLE, msg.sender)
+    ) {
+        revert NotCredentialIssuer(credentialHash, msg.sender);
     }
 
-    function isExpired(bytes32 credentialHash) public view returns (bool) {
-        // TODO
+    // Only active credentials can be revoked.
+    if (credential.status != Status.Active) {
+        revert CredentialNotActive(credentialHash);
     }
+
+    // Update status and store the revocation reason.
+    credential.status = Status.Revoked;
+    credential.revokeReason = reason;
+
+    emit CredentialRevoked(credentialHash, reason);
+}
+
+function isExpired(bytes32 credentialHash) public view returns (bool) {
+    uint256 expiry = credentials[credentialHash].expiresAt;
+
+    // Zero means the credential has no expiry.
+    if (expiry == 0) {
+        return false;
+    }
+
+    return block.timestamp >= expiry;
+}
 
     // Member 8
 
