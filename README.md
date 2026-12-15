@@ -45,6 +45,12 @@ flowchart TD
     L --> M(["Submit"])
 ```
 
+## Deployment
+
+- Network: Ethereum Sepolia (chain ID 11155111)
+- Contract address: `0x4BeB6fA7fedDF454BFDc365E1e0C1d5c474a896C`
+- Etherscan: https://sepolia.etherscan.io/address/0x4BeB6fA7fedDF454BFDc365E1e0C1d5c474a896C
+  
 ## Setup
 
 Requires Node.js 20 or 22.
